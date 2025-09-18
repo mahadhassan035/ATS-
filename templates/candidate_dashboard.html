@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard - ATS</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/"><h2>ATS</h2></a>
+            </div>
+            <div class="nav-menu">
+                <span class="nav-user" id="userGreeting">Welcome, Candidate!</span>
+                <button onclick="logout()" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <a href="#" class="sidebar-link active" onclick="showSection('profile')">My Profile</a>
+                <a href="#" class="sidebar-link" onclick="showSection('jobs')">Browse Jobs</a>
+                <a href="#" class="sidebar-link" onclick="showSection('applications')">My Applications</a>
+            </div>
+        </aside>
+
+        <main class="main-dashboard">
+            <div id="profileSection" class="dashboard-section active">
+                <div class="section-header">
+                    <h2>My Profile</h2>
+                    <button onclick="editProfile()" class="btn btn-primary">Edit Profile</button>
+                </div>
+                <div class="profile-card">
+                    <div id="profileView">
+                        <div class="profile-info">
+                            <h3 id="profileName">Loading...</h3>
+                            <p id="profileEmail">Loading...</p>
+                            <div class="profile-details">
+                                <div class="detail-group">
+                                    <label>Skills:</label>
+                                    <p id="profileSkills">Not specified</p>
+                                </div>
+                                <div class="detail-group">
+                                    <label>Experience:</label>
+                                    <p id="profileExperience">Not specified</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="profileEdit" style="display: none;">
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label for="editName">Name</label>
+                                <input type="text" id="editName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editSkills">Skills</label>
+                                <textarea id="editSkills" placeholder="e.g., JavaScript, Python, React, Node.js"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="editExperience">Experience</label>
+                                <textarea id="editExperience" placeholder="Describe your work experience"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                                <button type="button" onclick="cancelEdit()" class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="jobsSection" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Browse Jobs</h2>
+                    <div class="search-bar">
+                        <input type="text" id="jobSearchInput" placeholder="Search jobs...">
+                        <button onclick="searchDashboardJobs()" class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+                <div id="dashboardJobsList" class="jobs-grid">
+                    <div class="loading">Loading jobs...</div>
+                </div>
+            </div>
+
+            <div id="applicationsSection" class="dashboard-section">
+                <div class="section-header">
+                    <h2>My Applications</h2>
+                </div>
+                <div id="applicationsList" class="applications-list">
+                    <div class="loading">Loading applications...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/candidate-dashboard.js"></script>
+</body>
+</html>

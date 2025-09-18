@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS - Applicant Tracking System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>ATS</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="/login" class="nav-link">Login</a>
+                <a href="/signup" class="nav-link">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Find Your Dream Job</h1>
+                <p>Connect with top employers and discover exciting career opportunities</p>
+                <div class="hero-buttons">
+                    <a href="/signup" class="btn btn-primary">Get Started</a>
+                    <a href="#jobs" class="btn btn-secondary">Browse Jobs</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="jobs" class="jobs-section">
+            <div class="container">
+                <h2>Latest Job Openings</h2>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search jobs by title, skills, or location...">
+                    <button onclick="searchJobs()" class="btn btn-primary">Search</button>
+                </div>
+                <div id="jobsList" class="jobs-grid">
+                    <div class="loading">Loading jobs...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ATS - Applicant Tracking System</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

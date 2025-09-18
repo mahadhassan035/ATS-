@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard - ATS</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/"><h2>ATS</h2></a>
+            </div>
+            <div class="nav-menu">
+                <span class="nav-user" id="userGreeting">Welcome, Recruiter!</span>
+                <button onclick="logout()" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <a href="#" class="sidebar-link active" onclick="showSection('overview')">Overview</a>
+                <a href="#" class="sidebar-link" onclick="showSection('jobs')">My Jobs</a>
+                <a href="#" class="sidebar-link" onclick="showSection('applications')">Applications</a>
+                <a href="#" class="sidebar-link" onclick="showSection('rankings')">Candidate Rankings</a>
+            </div>
+        </aside>
+
+        <main class="main-dashboard">
+            <div id="overviewSection" class="dashboard-section active">
+                <div class="section-header">
+                    <h2>Dashboard Overview</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Jobs</h3>
+                        <p id="totalJobs" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Applications</h3>
+                        <p id="totalApplications" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pending Review</h3>
+                        <p id="pendingApplications" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Hired</h3>
+                        <p id="hiredCandidates" class="stat-number">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="jobsSection" class="dashboard-section">
+                <div class="section-header">
+                    <h2>My Job Postings</h2>
+                    <button onclick="showCreateJobForm()" class="btn btn-primary">Create New Job</button>
+                </div>
+                <div id="createJobForm" class="form-container" style="display: none;">
+                    <form id="jobForm">
+                        <div class="form-group">
+                            <label for="jobTitle">Job Title</label>
+                            <input type="text" id="jobTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobDescription">Description</label>
+                            <textarea id="jobDescription" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobRequirements">Requirements</label>
+                            <textarea id="jobRequirements" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobLocation">Location</label>
+                            <input type="text" id="jobLocation">
+                        </div>
+                        <div class="form-group">
+                            <label for="jobSalary">Salary Range</label>
+                            <input type="text" id="jobSalary" placeholder="e.g., $50,000 - $80,000">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Create Job</button>
+                            <button type="button" onclick="hideCreateJobForm()" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="recruiterJobsList" class="jobs-grid">
+                    <div class="loading">Loading jobs...</div>
+                </div>
+            </div>
+
+            <div id="applicationsSection" class="dashboard-section">
+                <div class="section-header">
+                    <h2>All Applications</h2>
+                </div>
+                <div id="recruiterApplicationsList" class="applications-list">
+                    <div class="loading">Loading applications...</div>
+                </div>
+            </div>
+
+            <div id="rankingsSection" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Candidate Rankings & Scoring</h2>
+                    <div class="job-selector">
+                        <label for="jobSelect">Select Job:</label>
+                        <select id="jobSelect" onchange="loadCandidateRankings(this.value)">
+                            <option value="">Choose a job to see rankings...</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="rankingsContainer">
+                    <div class="ranking-stats" id="rankingStats" style="display: none;">
+                        <div class="stat-card">
+                            <h4>Total Candidates</h4>
+                            <p id="totalCandidates" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Average Score</h4>
+                            <p id="averageScore" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Top Score</h4>
+                            <p id="topScore" class="stat-number">0</p>
+                        </div>
+                    </div>
+                    
+                    <div id="candidateRankingsList" class="rankings-list">
+                        <div class="no-rankings">Select a job to view candidate rankings and scores</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/recruiter-dashboard.js?v=20250917-2"></script>
+</body>
+</html>

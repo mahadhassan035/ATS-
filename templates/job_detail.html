@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details - ATS</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/"><h2>ATS</h2></a>
+            </div>
+            <div class="nav-menu">
+                <span class="nav-user" id="userGreeting">Welcome!</span>
+                <a href="/login" class="nav-link" id="loginLink">Login</a>
+                <button onclick="logout()" class="btn btn-secondary" id="logoutBtn" style="display: none;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="job-detail-main">
+        <div class="container">
+            <div class="job-detail-card">
+                <div class="job-header">
+                    <h1 id="jobTitle">Loading...</h1>
+                    <div class="job-meta">
+                        <span id="jobLocation">Loading...</span>
+                        <span id="jobSalary">Loading...</span>
+                    </div>
+                    <p class="job-recruiter">Posted by <span id="recruiterName">Loading...</span></p>
+                </div>
+
+                <div class="job-content">
+                    <section class="job-section">
+                        <h3>Job Description</h3>
+                        <div id="jobDescription">Loading...</div>
+                    </section>
+
+                    <section class="job-section">
+                        <h3>Requirements</h3>
+                        <div id="jobRequirements">Loading...</div>
+                    </section>
+                </div>
+
+                <div class="job-actions" id="jobActions" style="display: none;">
+                    <button onclick="showApplicationForm()" class="btn btn-primary btn-large">Apply Now</button>
+                </div>
+
+                <div class="apply-section" id="applySection" style="display: none;">
+                    <h3>Apply for this Position</h3>
+                    <form id="applicationForm">
+                        <div class="form-group">
+                            <label for="coverLetter">Cover Letter</label>
+                            <textarea id="coverLetter" placeholder="Tell us why you're interested in this position..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="resume">Resume (PDF or DOCX)</label>
+                            <input type="file" id="resume" accept=".pdf,.docx">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Submit Application</button>
+                            <button type="button" onclick="hideApplicationForm()" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="login-prompt" id="loginPrompt" style="display: none;">
+                    <p>Please <a href="/login">login</a> as a candidate to apply for this job.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/job-detail.js"></script>
+</body>
+</html>
